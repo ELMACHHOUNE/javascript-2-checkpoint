@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Functions Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 20px auto; padding: 0 20px; }
+    h1 { color: #333; }
+    .section { margin-bottom: 30px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+    .section h2 { margin-top: 0; color: #555; }
+    input, select { padding: 8px; margin: 5px; border: 1px solid #ccc; border-radius: 3px; }
+    button { padding: 8px 16px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .result { margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 3px; font-family: monospace; white-space: pre-wrap; }
+    .output { margin-top: 10px; padding: 10px; background: #e9ecef; border-radius: 3px; font-family: monospace; white-space: pre-wrap; min-height: 50px; }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Functions Test Suite</h1>
+
+  <!-- String Functions -->
+  <div class="section">
+    <h2>String Manipulation Functions</h2>
+    
+    <div>
+      <label>Reverse String:</label>
+      <input type="text" id="reverseInput" placeholder="Enter string" value="hello world">
+      <button onclick="testReverse()">Test</button>
+      <div class="result" id="reverseResult"></div>
+    </div>
+
+    <div>
+      <label>Count Characters:</label>
+      <input type="text" id="countInput" placeholder="Enter string" value="hello world">
+      <button onclick="testCount()">Test</button>
+      <div class="result" id="countResult"></div>
+    </div>
+
+    <div>
+      <label>Capitalize Words:</label>
+      <input type="text" id="capitalizeInput" placeholder="Enter sentence" value="hello world javascript">
+      <button onclick="testCapitalize()">Test</button>
+      <div class="result" id="capitalizeResult"></div>
+    </div>
+  </div>
+
+  <!-- Array Functions -->
+  <div class="section">
+    <h2>Array Functions</h2>
+    
+    <div>
+      <label>Array (comma-separated):</label>
+      <input type="text" id="arrayInput" placeholder="Enter numbers" value="3, 1, 4, 1, 5, 9, 2, 6">
+    </div>
+    
+    <div>
+      <button onclick="testFindMax()">Find Max</button>
+      <button onclick="testFindMin()">Find Min</button>
+      <button onclick="testSumArray()">Sum Array</button>
+      <button onclick="testFilterArray()">Filter Even</button>
+    </div>
+    <div class="output" id="arrayOutput"></div>
+  </div>
+
+  <!-- Mathematical Functions -->
+  <div class="section">
+    <h2>Mathematical Functions</h2>
+    
+    <div>
+      <label>Factorial:</label>
+      <input type="number" id="factorialInput" placeholder="Enter number" value="5" min="0">
+      <button onclick="testFactorial()">Test</button>
+      <div class="result" id="factorialResult"></div>
+    </div>
+
+    <div>
+      <label>Prime Check:</label>
+      <input type="number" id="primeInput" placeholder="Enter number" value="7" min="0">
+      <button onclick="testPrime()">Test</button>
+      <div class="result" id="primeResult"></div>
+    </div>
+
+    <div>
+      <label>Fibonacci Sequence:</label>
+      <input type="number" id="fibInput" placeholder="Number of terms" value="10" min="0">
+      <button onclick="testFibonacci()">Test</button>
+      <div class="result" id="fibResult"></div>
+    </div>
+  </div>
+
+  <script>
+    // String Manipulation Functions
+    function reverseString(str) {
+      return str.split('').reverse().join('');
+    }
+
+    function countCharacters(str) {
+      return str.length;
+    }
+
+    function capitalizeWords(str) {
+      return str.split(' ').map(word => 
+        word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+      ).join(' ');
+    }
+
+    // Array Functions
+    function findMax(arr) {
+      if (arr.length === 0) return undefined;
+      return Math.max(...arr);
+    }
+
+    function findMin(arr) {
+      if (arr.length === 0) return undefined;
+      return Math.min(...arr);
+    }
+
+    function sumArray(arr) {
+      return arr.reduce((acc, curr) => acc + curr, 0);
+    }
+
+    function filterArray(arr, condition) {
+      return arr.filter(condition);
+    }
+
+    // Mathematical Functions
+    function factorial(n) {
+      if (n < 0) return undefined;
+      if (n === 0 || n === 1) return 1;
+      let result = 1;
+      for (let i = 2; i <= n; i++) {
+        result *= i;
+      }
+      return result;
+    }
+
+    function isPrime(n) {
+      if (n <= 1) return false;
+      if (n <= 3) return true;
+      if (n % 2 === 0 || n % 3 === 0) return false;
+      
+      for (let i = 5; i * i <= n; i += 6) {
+        if (n % i === 0 || n % (i + 2) === 0) return false;
+      }
+      return true;
+    }
+
+    function fibonacciSequence(terms) {
+      if (terms <= 0) return [];
+      if (terms === 1) return [0];
+      
+      const sequence = [0, 1];
+      for (let i = 2; i < terms; i++) {
+        sequence.push(sequence[i - 1] + sequence[i - 2]);
+      }
+      return sequence;
+    }
+
+    // Test Functions
+    function testReverse() {
+      const input = document.getElementById('reverseInput').value;
+      const result = reverseString(input);
+      document.getElementById('reverseResult').textContent = `Input: "${input}"\nReversed: "${result}"`;
+    }
+
+    function testCount() {
+      const input = document.getElementById('countInput').value;
+      const result = countCharacters(input);
+      document.getElementById('countResult').textContent = `Input: "${input}"\nCharacter count: ${result}`;
+    }
+
+    function testCapitalize() {
+      const input = document.getElementById('capitalizeInput').value;
+      const result = capitalizeWords(input);
+      document.getElementById('capitalizeResult').textContent = `Input: "${input}"\nCapitalized: "${result}"`;
+    }
+
+    function getArray() {
+      const input = document.getElementById('arrayInput').value;
+      return input.split(',').map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+    }
+
+    function testFindMax() {
+      const arr = getArray();
+      const result = findMax(arr);
+      document.getElementById('arrayOutput').textContent = `Array: [${arr.join(', ')}]\nMax: ${result}`;
+    }
+
+    function testFindMin() {
+      const arr = getArray();
+      const result = findMin(arr);
+      document.getElementById('arrayOutput').textContent = `Array: [${arr.join(', ')}]\nMin: ${result}`;
+    }
+
+    function testSumArray() {
+      const arr = getArray();
+      const result = sumArray(arr);
+      document.getElementById('arrayOutput').textContent = `Array: [${arr.join(', ')}]\nSum: ${result}`;
+    }
+
+    function testFilterArray() {
+      const arr = getArray();
+      const result = filterArray(arr, n => n % 2 === 0);
+      document.getElementById('arrayOutput').textContent = `Array: [${arr.join(', ')}]\nFiltered (even): [${result.join(', ')}]`;
+    }
+
+    function testFactorial() {
+      const input = parseInt(document.getElementById('factorialInput').value);
+      const result = factorial(input);
+      document.getElementById('factorialResult').textContent = `Input: ${input}\nFactorial: ${result}`;
+    }
+
+    function testPrime() {
+      const input = parseInt(document.getElementById('primeInput').value);
+      const result = isPrime(input);
+      document.getElementById('primeResult').textContent = `Input: ${input}\nIs Prime: ${result}`;
+    }
+
+    function testFibonacci() {
+      const input = parseInt(document.getElementById('fibInput').value);
+      const result = fibonacciSequence(input);
+      document.getElementById('fibResult').textContent = `Terms: ${input}\nSequence: [${result.join(', ')}]`;
+    }
+
+    // Run all tests on load
+    window.onload = function() {
+      testReverse();
+      testCount();
+      testCapitalize();
+      testFindMax();
+      testFactorial();
+      testPrime();
+      testFibonacci();
+    };
+  </script>
+</body>
+</html>
